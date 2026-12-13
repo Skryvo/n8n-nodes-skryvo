@@ -1,5 +1,11 @@
 # Changelog
 
+## 0.1.2
+
+- Add a brand says what it uses: no monthly allowance.
+- A post's status can be `needs_account`: it was scheduled before its channel was connected, and goes out once the
+  account is there.
+
 ## 0.1.1
 
 - Published from GitHub Actions through npm trusted publishing, with signed provenance; no npm token is stored.

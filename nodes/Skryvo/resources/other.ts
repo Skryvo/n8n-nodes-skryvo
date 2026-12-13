@@ -48,7 +48,7 @@ export const accountOperations = operations('account', 'get', [
 ]);
 
 export const brandOperations = operations('brand', 'getMany', [
-	op('Add', 'add', 'Add a brand', 'Add a brand read from its website, in the background; uses one voice training', {
+	op('Add', 'add', 'Add a brand', 'Add a brand read from its website, in the background; uses no monthly allowance', {
 		request: { method: 'POST', url: '/brands' },
 	}),
 	op('Get Design', 'getDesign', 'Get a brand\'s design', 'The brand\'s logo, colours, fonts, kept look and own photos', {
