@@ -1,7 +1,7 @@
 # n8n-nodes-skryvo
 
-Skryvo for [n8n](https://n8n.io): write posts, articles, emails, ads and listings in a brand's voice, design
-their pictures, schedule them to the person's channels once approved, and start workflows when posts publish.
+Skryvo for [n8n](https://n8n.io): write, design and schedule your social posts in your brand's voice, write
+fact-checked articles and publish them to your blog, and start workflows when posts publish.
 
 [Skryvo](https://skryvo.ai) is a hosted AI content platform. This package holds two nodes:
 
@@ -55,7 +55,6 @@ person agrees. Schedule publishes exactly the text you pass, so pass only text t
 | Resource | Operation | What it does |
 |---|---|---|
 | Account | Get, Get Balance | Who the key belongs to; generations, image credits and article plans left |
-| Ad | Write | Ad variations per ad platform, within each one's limits; nothing runs |
 | Article | Plan | A free plan: headline, outline, search phrase, questions only the person can answer |
 | Article | Write | Writes a plan in the background (two generations); follow it with Get Status |
 | Article | Get Status | Writing, done with the text and each checked claim, or failed |
@@ -67,9 +66,7 @@ person agrees. Schedule publishes exactly the text you pass, so pass only text t
 | Brand | Get Many, Get Design, Add | Brands; a brand's logo, colours, fonts and look; a new brand read from its website |
 | Calendar | Plan, Accept | A week or month of topics; the rows the person keeps, none set to publish |
 | Channel | Get Many, Get Platforms | Connected channels and what each takes; every platform Skryvo offers |
-| Content | Find | Earlier articles, posts, emails, listings and ads |
-| Email | Write | Subject lines, preheader, body and call to action; nothing is sent |
-| Listing | Write | A marketplace listing from one to ten features |
+| Content | Find | Earlier articles and posts |
 | Picture | Design | One picture in the brand's kept look, sized per platform |
 | Post | Write Draft, Schedule | Drafts in the brand's voice; schedules approved text to channels |
 | Post | Get Many, Update, Review, Cancel | Scheduled posts; move or reword one; approve a team post; cancel one |

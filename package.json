@@ -1,7 +1,7 @@
 {
 	"name": "n8n-nodes-skryvo",
-	"version": "0.1.2",
-	"description": "Skryvo for n8n: write posts, articles, emails, ads and listings in a brand's voice, design their pictures and schedule them, and start workflows when posts publish.",
+	"version": "0.2.0",
+	"description": "Skryvo for n8n: write, design and schedule your social posts in your brand's voice, write fact-checked articles and publish them to your blog, and start workflows when posts publish.",
 	"license": "MIT",
 	"homepage": "https://skryvo.ai/docs/",
 	"keywords": [

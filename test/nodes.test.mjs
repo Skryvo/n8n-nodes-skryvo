@@ -65,7 +65,7 @@ test('every operation calls a route in the published spec and sends only its fie
 			checked++;
 		}
 	}
-	assert.ok(checked >= 30, `only ${checked} operations`);
+	assert.ok(checked >= 27, `only ${checked} operations`);
 });
 
 test('every required request field of a covered operation has a field in the node', () => {

@@ -1,5 +1,10 @@
 # Changelog
 
+## 0.2.0
+
+- Removed the email, product listing and ad copy actions: Skryvo no longer writes them.
+- Content › Find looks for articles and posts; the email, listing and ad kinds are gone.
+
 ## 0.1.2
 
 - Add a brand says what it uses: no monthly allowance.

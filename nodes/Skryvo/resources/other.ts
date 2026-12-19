@@ -1,5 +1,5 @@
 import type { INodeProperties } from 'n8n-workflow';
-import { CONFIRMED, bodyField, brandField, each, listField, op, platformOptions, shown } from '../shared';
+import { bodyField, brandField, each, listField, op, platformOptions, shown } from '../shared';
 
 function operations(resource: string, fallback: string, options: INodeProperties['options']): INodeProperties {
 	return {
@@ -106,109 +106,6 @@ export const pictureFields: INodeProperties[] = [
 	]),
 ];
 
-export const emailOperations = operations('email', 'write', [
-	op('Write', 'write', 'Write an email', 'Write subject lines, a preheader, the body and a call to action in the brand\'s voice; nothing is sent', {
-		request: { method: 'POST', url: '/emails' },
-	}),
-]);
-
-export const emailFields: INodeProperties[] = [
-	required('email', 'write', 'About', 'about', 'What the email is about', { typeOptions: { rows: 3 } }),
-	{ ...CONFIRMED, displayOptions: shown('email', 'write') },
-	more('email', 'write', [
-		bodyField('Audience', 'audience'),
-		brandField(),
-		bodyField('Call to Action', 'call_to_action'),
-		{
-			displayName: 'Email Type',
-			name: 'email_type',
-			type: 'options',
-			default: 'promotional',
-			options: [
-				{ name: 'Announcement', value: 'announcement' },
-				{ name: 'Follow Up', value: 'follow_up' },
-				{ name: 'Newsletter', value: 'newsletter' },
-				{ name: 'Promotional', value: 'promotional' },
-				{ name: 'Re-Engagement', value: 're_engagement' },
-				{ name: 'Transactional', value: 'transactional' },
-				{ name: 'Welcome', value: 'welcome' },
-			],
-			routing: { send: { type: 'body', property: 'email_type' } },
-		},
-		bodyField('Language', 'language'),
-		bodyField('Length', 'length', { type: 'number', default: 250, description: 'Body words, 100 to 1000' }),
-		bodyField('Tone', 'tone'),
-	]),
-];
-
-export const listingOperations = operations('listing', 'write', [
-	op('Write', 'write', 'Write a product listing', 'Write a title, description and feature bullets for a marketplace', {
-		request: { method: 'POST', url: '/listings' },
-	}),
-]);
-
-export const listingFields: INodeProperties[] = [
-	required('listing', 'write', 'Product', 'product', 'The product\'s name'),
-	{
-		...listField('Features', 'features', 'Comma-separated, one to ten: materials, size, what it does, who it is for'),
-		required: true,
-		displayOptions: shown('listing', 'write'),
-	},
-	{ ...CONFIRMED, displayOptions: shown('listing', 'write') },
-	more('listing', 'write', [
-		bodyField('Audience', 'audience'),
-		brandField(),
-		bodyField('Keywords', 'keywords'),
-		bodyField('Language', 'language'),
-		{
-			displayName: 'Marketplace',
-			name: 'marketplace',
-			type: 'options',
-			default: 'shopify',
-			options: [
-				{ name: 'Amazon', value: 'amazon' },
-				{ name: 'eBay', value: 'ebay' },
-				{ name: 'Etsy', value: 'etsy' },
-				{ name: 'Google Shopping', value: 'google_shopping' },
-				{ name: 'Landing Page', value: 'landing_page' },
-				{ name: 'SaaS', value: 'saas' },
-				{ name: 'Shopify', value: 'shopify' },
-				{ name: 'TikTok Shop', value: 'tiktok_shop' },
-				{ name: 'Walmart', value: 'walmart' },
-				{ name: 'WooCommerce', value: 'woocommerce' },
-			],
-			routing: { send: { type: 'body', property: 'marketplace' } },
-		},
-		bodyField('Overview', 'overview', { typeOptions: { rows: 3 } }),
-		bodyField('Price', 'price', { type: 'number', default: 0 }),
-		bodyField('Tone', 'tone'),
-	]),
-];
-
-export const adOperations = operations('ad', 'write', [
-	op('Write', 'write', 'Write ad copy', 'Write ad variations per ad platform, each within its limits; nothing runs', {
-		request: { method: 'POST', url: '/ads' },
-	}),
-]);
-
-export const adFields: INodeProperties[] = [
-	required('ad', 'write', 'Product', 'product', 'What the ad sells'),
-	{
-		...listField('Ad Platforms', 'platforms', 'Comma-separated, for example google_ads; a wrong name is refused with the right ones'),
-		required: true,
-		displayOptions: shown('ad', 'write'),
-	},
-	more('ad', 'write', [
-		listField('Benefits', 'benefits', 'Comma-separated, up to five'),
-		brandField(),
-		bodyField('Goal', 'goal', { default: 'conversion' }),
-		bodyField('Language', 'language', { default: 'en' }),
-		bodyField('Link', 'link'),
-		bodyField('Variations', 'variations', { type: 'number', default: 3, description: '1 to 6' }),
-		bodyField('What It Is', 'what_it_is', { typeOptions: { rows: 3 } }),
-	]),
-];
-
 export const calendarOperations = operations('calendar', 'plan', [
 	op('Accept', 'accept', 'Accept plan rows', 'Add the rows the person keeps as planned topics, none set to publish', {
 		request: { method: 'POST', url: '/calendar/accept' },
@@ -252,7 +149,7 @@ export const calendarFields: INodeProperties[] = [
 ];
 
 export const contentOperations = operations('content', 'find', [
-	op('Find', 'find', 'Find earlier work', 'Earlier articles, posts, emails, listings and ads, newest first', {
+	op('Find', 'find', 'Find earlier work', 'Earlier articles and posts, newest first', {
 		request: { method: 'GET', url: '/content' },
 		...each('items'),
 	}),
@@ -265,10 +162,7 @@ export const contentFields: INodeProperties[] = [
 		type: 'options',
 		default: 'article',
 		options: [
-			{ name: 'Ad', value: 'ad' },
 			{ name: 'Article', value: 'article' },
-			{ name: 'Email', value: 'email' },
-			{ name: 'Listing', value: 'listing' },
 			{ name: 'Post', value: 'post' },
 		],
 		displayOptions: shown('content', 'find'),
