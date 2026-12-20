@@ -4,6 +4,8 @@
 
 - Removed the email, product listing and ad copy actions: Skryvo no longer writes them.
 - Content › Find looks for articles and posts; the email, listing and ad kinds are gone.
+- New events to start from: a lead marked, a channel that needs reconnecting, an approval waiting, an inbox message
+  that needs a person, and a post taking off.
 
 ## 0.1.2
 
