@@ -1,5 +1,5 @@
 {
-	"node": "n8n-nodes-skryvo",
+	"node": "n8n-nodes-skryvo.skryvoTrigger",
 	"nodeVersion": "1.0",
 	"codexVersion": "1.0",
 	"categories": ["Marketing & Content", "Productivity"],

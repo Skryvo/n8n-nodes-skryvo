@@ -1,5 +1,9 @@
 # Changelog
 
+## 0.2.1
+
+- The node and its trigger each carry their own name in their n8n search details.
+
 ## 0.2.0
 
 - Removed the email, product listing and ad copy actions: Skryvo no longer writes them.
